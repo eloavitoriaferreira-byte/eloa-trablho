@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcard: Manga com Leite</title>
+  <style>
+    /* Estilo Geral */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* Container do Flashcard */
+    .flashcard-container {
+      width: 320px;
+      height: 220px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    /* Estrutura 3D */
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease-in-out;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Efeito de Rotação ao Passar o Mouse ou Clicar */
+    .flashcard-container:hover .flashcard,
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    /* Regras das Faces */
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    /* Frente (Fake News) */
+    .card-front {
+      background: linear-gradient(135deg, #ff9a9e, #fecfef);
+      color: #721c24;
+    }
+
+    .card-front h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      background-color: rgba(255, 255, 255, 0.6);
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    .card-front p {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    /* Verso (Verdade) */
+    .card-back {
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      color: #0c5460;
+      transform: rotateY(180deg);
+    }
+
+    .card-back h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      background-color: rgba(255, 255, 255, 0.6);
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+
+    .card-back p {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="flashcard-container" onclick="this.querySelector('.flashcard').classList.toggle('flipped')">
+    <div class="flashcard">
+      
+      <div class="card-face card-front">
+        <h2>Mito / Fake News</h2>
+        <p>"Comer manga e tomar leite ao mesmo tempo faz mal e pode matar!"</p>
+        <span class="hint">Clique ou passe o mouse para virar ↺</span>
+      </div>
+
+      <div class="card-face card-back">
+        <h2>Fato Histórico</h2>
+        <p><strong>É MENTIRA!</strong> Essa lenda nasceu no Brasil colonial. Os senhores de engenho inventaram o mito para evitar que as pessoas escravizadas consumissem o leite, um alimento caro na época.</p>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
